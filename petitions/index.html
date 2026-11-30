@@ -178,7 +178,7 @@ function renderCatalog(){
   if(direct){const b=document.createElement("button");b.textContent=x.title;b.onclick=()=>{city=x.municipality;chosen=x.id;makeCities();updateCases();render();$("article-slot").scrollIntoView({behavior:"smooth"});};title.appendChild(b);}
   else{const a=document.createElement("a");a.textContent=x.title;a.target="_blank";a.rel="noopener noreferrer";a.href=x.source_url;title.appendChild(a);}
   tr.appendChild(title);
-  const status=document.createElement("td");status.className="notice";status.textContent=direct?"審査全文・会派意見あり":x.status==="registry_only"?"番号・件名のみ":"参考記事のみ（審査全文未確認）";tr.appendChild(status);tbody.appendChild(tr);
+  const status=document.createElement("td");status.className="notice";status.textContent=direct?(database.petitions.find(p=>p.id===x.id)?.evidence_status==="auto_unreviewed"?"発言全文の自動抽出・未校閲":database.petitions.find(p=>p.id===x.id)?.stances?.length?"発言全文・会派意見を掲載":"発言全文あり（会派別意見未確認）"):x.official_outcome?"公式結果："+x.official_outcome+"／発言全文未収録":x.status==="registry_only"?"番号・件名のみ":x.status?.startsWith("official_")?"公式一覧のみ（議事録未収録）":"参考資料のみ（議事録未収録）";tr.appendChild(status);tbody.appendChild(tr);
  }
  if(!records.length){const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=4;td.textContent="条件に一致する掲載案件はありません。未収録の議会・年度は調査対象外です。";tr.appendChild(td);tbody.appendChild(tr);}
  $("catalog-note").textContent="表示："+records.length+"件／全登録："+catalog.records.length+"件。"+catalog.scope_note;
