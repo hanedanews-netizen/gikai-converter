@@ -1,0 +1,53 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>23区・2025年陳情 検証進捗</title>
+<style>
+:root{font-family:system-ui,"Yu Gothic",Meiryo,sans-serif;background:#f4f6f8;color:#21384c}*{box-sizing:border-box}body{margin:0}.hero{background:#193b59;color:white;padding:24px 5vw}.hero h1{font-size:clamp(21px,3vw,31px);margin:0 0 10px}.hero p{margin:4px 0;color:#dce9f3;font-size:13px;line-height:1.7}.wrap{max-width:1320px;margin:auto;padding:20px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{border:1px solid #dae4eb;background:#fff;border-radius:10px;padding:16px}.stat b{display:block;font-size:26px;color:#184f7a}.stat small{font-size:12px;color:#61758a}.notice{padding:15px 17px;background:#fff3dc;border-left:4px solid #ba8b29;font-size:13px;line-height:1.75;margin-bottom:18px}.control{padding:17px;background:#fff;border:1px solid #dae4eb;border-radius:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.control input,.control select{font:inherit;padding:10px;border-radius:7px;border:1px solid #c9d5df}.control input{flex:1;min-width:200px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:15px}.ward{padding:18px;background:#fff;border:1px solid #dae4eb;border-radius:10px}.ward h2{font-size:17px;margin:0 0 10px}.meta{color:#5d748a;font-size:12px;line-height:1.7;margin:6px 0}.flag{display:inline-block;background:#edf4f8;color:#26577d;border-radius:5px;padding:4px 7px;font-size:11px;margin-bottom:8px}.flag.pending{background:#f7f0e6;color:#906b31}.item{border-top:1px solid #e5edf2;margin-top:10px;padding-top:10px}.item strong{font-size:13px;display:block;line-height:1.6}.item .number{color:#295f8d;font-size:12px;font-weight:700}.item .outcome{display:block;color:#647c8f;font-size:11px;margin-top:6px}.item a{font-size:12px;color:#286a9c;display:inline-block;margin-top:4px}.foot{font-size:12px;color:#5b7182;margin:22px 0}a{color:#276b99}@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:12px}.hero{padding:20px}}
+</style></head><body>
+<header class="hero"><h1>23区・2025年 陳情の検証状況</h1><p>各区3件、合計69件の審査終了案件を対象とする共通閲覧・検索システムの検証台帳</p><p>自治体ごとの公式一覧形式、原本、審査議事録、発言者区分を段階的に検証します。</p></header>
+<main class="wrap"><div class="stats"><div class="stat"><b id="v-wards">23</b><small>対象の区</small></div><div class="stat"><b id="v-selected">—</b><small>公式一覧から選んだ候補／69件</small></div><div class="stat"><b id="v-sources">—</b><small>2025年資料URLの到達確認済み区</small></div><div class="stat"><b id="v-minutes">0</b><small>発言区間まで検証済みの案件</small></div></div>
+<div class="notice" id="warning">公式一覧で採択・不採択が確認できても、発言全文を確認したことにはなりません。2025年受理と審査日が翌年となる案件は区別します。</div>
+<section class="control"><label>区を絞る <select id="filter"><option value="">全23区</option></select></label><label>状態 <select id="status"><option value="">すべて</option><option value="ready">候補3件あり</option><option value="pending">未選定</option></select></label><input id="query" type="search" placeholder="区名、件名、陳情番号で検索" aria-label="台帳を検索"></section>
+<div class="grid" id="cards" aria-live="polite"><p>検証台帳を読み込み中…</p></div><p class="foot" id="footer"></p>
+<p class="foot"><a href="../">議会請願・陳情アーカイブに戻る</a></p></main>
+<script>
+const $=id=>document.getElementById(id);
+let data=null;
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function show(){
+ const grid=$("cards");grid.replaceChildren();
+ const ward=$("filter").value,q=$("query").value.toLowerCase().trim(),status=$("status").value;
+ let selected=0;
+ for(const w of data.wards){
+  if(ward&&w.ward_name!==ward)continue;
+  if(status==="ready"&&w.candidate_cases!==3)continue;
+  if(status==="pending"&&w.candidate_cases===3)continue;
+  if(q && ![w.ward_name,w.source_adapter,...w.slots.flatMap(s=>[s.title||"",s.number||""])].join(" ").toLowerCase().includes(q))continue;
+  selected++;
+  const card=el("section","ward"),title=el("h2","",w.ward_name);card.appendChild(title);
+  card.appendChild(el("span","flag"+(w.candidate_cases!==3?" pending":""),w.status_label));
+  card.appendChild(el("p","meta","取得方式："+w.source_adapter));
+  card.appendChild(el("p","meta","公式URL："+(w.has_official_url?"候補特定":"未特定")+" ／ 実接続確認："+(w.live_url_checked?"成功":"未検証")));
+  if(w.source_url){const link=el("a","", "公式の一覧・検索入口 ↗");link.href=w.source_url;link.target="_blank";link.rel="noopener noreferrer";card.appendChild(link)}
+  for(const x of w.slots){
+   const item=el("div","item");item.appendChild(el("span","number","候補 "+x.slot_no+(x.number?"｜"+x.number:"")));
+   item.appendChild(el("strong","",x.title||"未選定：2025年の審査終了案件を要確認"));
+   if(x.title){
+    item.appendChild(el("span","outcome","公式一覧の審査結果："+(x.outcome||"要確認")+" ／ 議事録の発言区間：未検証"));
+    if(x.source_url){const link=el("a","","出典・原本を見る ↗");link.href=x.source_url;link.target="_blank";link.rel="noopener noreferrer";item.appendChild(link)}
+   }
+   card.appendChild(item)
+  }
+  grid.appendChild(card);
+ }
+ if(!selected)grid.appendChild(el("p","","該当する区・候補がありません"));
+ $("footer").textContent="表示中："+selected+"区。データ更新："+data.updated_at+"。ここは進捗台帳であり、69件の審査議事録を収録済みと示すものではありません。";
+}
+async function load(){
+ try{const res=await fetch("./progress.json",{cache:"no-store"});if(!res.ok)throw Error("progress.json "+res.status);data=await res.json();
+ $("v-selected").textContent=data.selected_candidates;$("v-sources").textContent=data.source_live_checked;$("v-minutes").textContent=data.transcripts_validated;
+ $("warning").textContent=data.warning;
+ for(const w of data.wards)$("filter").add(new Option(w.ward_name,w.ward_name));
+ show();
+ }catch(e){$("cards").textContent="読み込み失敗："+e.message}
+}
+for(const id of ["filter","status","query"])$(id).addEventListener("input",show);load();
+</script></body></html>
