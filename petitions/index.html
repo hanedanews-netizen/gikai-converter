@@ -69,7 +69,7 @@
 <div id="search-results" class="search-results" aria-live="polite" hidden></div>
 <div class="row-label">年度別の請願・陳情一覧</div>
 <div class="filter-row"><label>年度 <select id="catalog-year"><option value="">全年度</option></select></label><label>区分 <select id="catalog-kind"><option value="">請願・陳情すべて</option><option value="請願">請願</option><option value="陳情">陳情</option></select></label><label><input type="checkbox" id="catalog-all">一覧も全議会</label></div>
-<div class="catalog-wrap"><table class="catalog-table"><thead><tr><th>議会・年度</th><th>番号</th><th>件名（クリックで閲覧）</th><th>資料の状況</th></tr></thead><tbody id="catalog-body"><tr><td colspan="4">一覧を取得中…</td></tr></tbody></table></div><p class="help" id="catalog-note"></p><div class="row-label">好きな表示スタイルを選択</div><div class="style-row" id="styles"><button data-style="cards" aria-pressed="true">色分けカード</button><button data-style="editorial" aria-pressed="false">報道記事風</button><button data-style="chat" aria-pressed="false">対話形式</button><button data-style="line" aria-pressed="false">LINE風</button><button data-style="compact" aria-pressed="false">コンパクト</button></div><div class="row-label">表示調整</div><div class="filter-row"><label><input type="checkbox" id="member" checked>委員・議員</label><label><input type="checkbox" id="official" checked>理事者</label><label><input type="checkbox" id="chair" checked>委員長</label><label>文字サイズ <select id="fontsize"><option value="14">小</option><option value="15" selected>標準</option><option value="17">大</option><option value="19">特大</option></select></label></div><div class="actions"><button id="pdf">PDFとして保存・印刷</button><button id="word">Word（.docx）をダウンロード</button><button class="secondary" id="copy-link">この案件のURLをコピー</button></div><p class="help" id="export-help">PDFは印刷画面で「PDFに保存」を選択してください。Wordはブラウザー内で.docxを生成します（初回はライブラリ読み込みが必要です）。</p></section>
+<div class="catalog-wrap"><table class="catalog-table"><thead><tr><th>議会・年度</th><th>番号</th><th>件名（クリックで閲覧）</th><th>資料の状況</th></tr></thead><tbody id="catalog-body"><tr><td colspan="4">一覧を取得中…</td></tr></tbody></table></div><p class="help" id="catalog-note"></p><p class="help">LINE風では、委員長・副委員長の発言を内容から自動分類します。議事進行は中央、明確な質問・意見は左側、混在・判定保留は中央に表示します。自動分類は誤判定の可能性があります。</p><div class="row-label">好きな表示スタイルを選択</div><div class="style-row" id="styles"><button data-style="cards" aria-pressed="true">色分けカード</button><button data-style="editorial" aria-pressed="false">報道記事風</button><button data-style="chat" aria-pressed="false">対話形式</button><button data-style="line" aria-pressed="false">LINE風</button><button data-style="compact" aria-pressed="false">コンパクト</button></div><div class="row-label">表示調整</div><div class="filter-row"><label><input type="checkbox" id="member" checked>委員・議員</label><label><input type="checkbox" id="official" checked>理事者</label><label><input type="checkbox" id="chair" checked>委員長</label><label>文字サイズ <select id="fontsize"><option value="14">小</option><option value="15" selected>標準</option><option value="17">大</option><option value="19">特大</option></select></label></div><div class="actions"><button id="pdf">PDFとして保存・印刷</button><button id="word">Word（.docx）をダウンロード</button><button class="secondary" id="copy-link">この案件のURLをコピー</button></div><p class="help" id="export-help">PDFは印刷画面で「PDFに保存」を選択してください。Wordはブラウザー内で.docxを生成します（初回はライブラリ読み込みが必要です）。</p></section>
 <div class="banner" id="scope-banner"></div><div id="article-slot" role="region" aria-live="polite"></div>
 </main>
 <script>
@@ -186,24 +186,54 @@ function renderCatalog(){
 function styleButtons(){for(const b of $("styles").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.style===style))}
 function resultClass(x){return x==="採択"?"yes":x==="不採択"?"no":"hold"}
 // Independent speech function, not an inference about the person's elected office.
-function chairSpeechMode(x){
- if(x.speech_mode==="question"||x.speech_mode==="opinion")return "participant";
- if(x.speech_mode==="procedure")return "procedure";
- if(x.role!=="chair"&&!/委員長|副委員長|議長|副議長/.test(x.name||""))return "other";
- const text=(x.paragraphs||[]).join(" ").normalize("NFKC").replace(/[\s　]+/g,"");
- // A procedural turn takes precedence: questions to the floor are not committee-member questions.
- if(/^(それでは|次に|ただいま|只今|お諮り|議題|休憩|再開|質疑を|採決|討論を|ご異議|異議なし|ほかに|他に|委員会を|会議を|日程第|日程[0-9]|本陳情の|この陳情を)/.test(text)&&
-    /(質疑|採決|討論|休憩|再開|会議|審査|議題|委員|異議|議事|日程)/.test(text.slice(0,120)))return "procedure";
- // Strong first-person cues only; "質問はありますか" alone never counts.
- if(/(私から(?:一つ|ひとつ|1つ|何点か|質問|お聞き)|私も(?:質問|お聞き|伺い)|私自身(?:は|も)|私としては|委員長としてではなく|一委員として|個人的には)/.test(text))return "participant";
- if(/^(ちょっと|一点|一つ|ひとつ|まず|私も|私から|そこで|ちなみに|確認ですが|質問ですが)/.test(text)&&
-    /(お聞きしたい|お伺いしたい|伺いたい|教えていただ|質問したい|確認したい|どうお考え|どういうこと|どうなって|なぜ|私の意見|と思いますが)/.test(text))return "participant";
- return "procedure";
+// Speech function and office are independent: a vice-chair may question as a member.
+// Explicit editorial speech_mode, when present, takes precedence over automatic inference.
+function classifySpeechAct(x){
+ const override={procedure:"procedure",question:"question",opinion:"opinion",mixed:"mixed",uncertain:"uncertain"};
+ const chair=x.role==="chair"||/委員長|副委員長|議長|副議長/.test(x.name||"");
+ if(x.speech_mode&&Object.prototype.hasOwnProperty.call(override,x.speech_mode))
+   return {mode:override[x.speech_mode],confidence:"manual",reason:"editorial_override"};
+ const raw=(x.paragraphs||[]).join(" ").normalize("NFKC");
+ const t=raw.replace(/[\\s　]+/g,"");
+ const first=t.slice(0,200);
+ if(!t)return {mode:"uncertain",confidence:"low",reason:"empty"};
+ // Specific parliamentary operations; asking for committee members' questions is not
+ // equivalent to posing a question to an official.
+ const procedural=/(お諮りします|採決(?:を|に|し|の)|質疑(?:を|は|が)|討論(?:を|は|が)|審査(?:を開始|に入|を終了)|本件を議題|議題とします|日程第[0-9]+|休憩(?:します|に入)|再開します|開会します|閉会します|会議を開きます|会議を閉じます|ご異議(?:あり|なし)|異議なしと認め|起立(?:多数|全員)|可決(?:され|と)|不採択(?:と|する)|採択(?:と|する)|これにて終了|議事を進め|次の案件|発言を許可|挙手をお願いします|委員の皆さんから|ご意見を(?:伺|頂)|取扱いを(?:伺|お伺)|朗読は省略)/;
+ const moderation=/(ほかに(?:質問|質疑|意見)|他に(?:質問|質疑|意見)|質問(?:は|が)ありま|質疑(?:は|が)ありま|よろしいでしょうか|議事進行|発言する者あり|皆さんに(?:伺|お諮り)|委員に(?:伺|お諮り)|質問していただけ|発言してください|説明をお願い|情報提供.*お願い)/;
+ const explicitQuestion=/(私から(?:一点|一つ|ひとつ|1点|1つ|質問|確認|お聞き|伺)|私も(?:質問|確認|お聞き|伺)|私自身.*(?:伺い|聞き|質問)|(?:ちょっと|一点|一つ|ひとつ)(?:だけ)?確認(?:で|です|させ)|確認(?:なんです|したい|させて)|質問(?:があるんです|したい|させて)|お(?:聞き|伺い)(?:し|したい|させて)|(?:教えて|説明して)いただ(?:け|きたい)|(?:どう|なぜ|何故|どのように|いかが)(?:お考え|お思い|なった|なって|でしょう)|(?:という|ことで)よろしいですか|(?:具体的に|実際には).{0,25}(?:どうな|何を|どのように))/;
+ const explicitOpinion=/(私としては|私の意見(?:は|として)|個人的には|私自身は|一委員として|委員長としてではなく|僕(?:も|は).{0,30}思い|私は.{0,50}(?:思い|考え)|(?:必要だ|重要だ|問題だ|望ましい|すべき|不十分だ|懸念(?:が|して))と思|(?:検討|改善|対応|確認|検証)(?:を)?(?:して|いただき|していただき)(?:たい|ませんか)|お願い(?:したい|できれば)|(?:して|やって)(?:ほしい|ほしく))/;
+ const proc=procedural.test(t)||moderation.test(first);
+ const question=explicitQuestion.test(t);
+ const opinion=explicitOpinion.test(t);
+ // A long procedural summary containing opinions remains ambiguous unless its
+ // meaning can be reviewed; never mark it as a pure independent-member intervention.
+ if(chair&&proc&&(question||opinion)){
+   if(/(?:採決|採択|不採択|議題とします|審査を終了|ご異議)/.test(t))return {mode:"procedure",confidence:"high",reason:"official_decision_turn"};
+   return {mode:"mixed",confidence:"low",reason:"procedural_and_substantive"};
+ }
+ if(chair&&proc)return {mode:"procedure",confidence:"high",reason:"parliamentary_procedure"};
+ if(question&&opinion)return {mode:chair?"mixed":"question",confidence:chair?"low":"medium",reason:"question_and_opinion"};
+ if(question)return {mode:"question",confidence:"high",reason:"personal_question"};
+ if(opinion)return {mode:"opinion",confidence:"medium",reason:"personal_opinion"};
+ // Ordinary chair turns, including unclear calls and acknowledgements, stay centered.
+ if(chair)return {mode:"uncertain",confidence:"low",reason:"no_clear_cue"};
+ return {mode:"uncertain",confidence:"low",reason:"no_clear_cue"};
 }
+function chairSpeechMode(x){
+ const result=classifySpeechAct(x);
+ return result.mode==="question"||result.mode==="opinion"?"participant":result.mode;
+}
+function speechActLabel(x,classification){
+ if(x.role!=="chair"&&!/委員長|副委員長|議長|副議長/.test(x.name||""))return "";
+ const m={procedure:"議事進行",question:"質問",opinion:"意見",mixed:"進行と発言の混在・要確認",uncertain:"判定保留"}[classification.mode];
+ return m?" · "+m+(classification.confidence==="manual"?"（確認済み指定）":"（自動判定）"):"";
+}
+
 function page(p){const spans=p.sessions.reduce((n,s)=>n+s.speeches.length,0);const stances=p.stances;const tallies=["採択","不採択","継続審査"].map(t=>({t,n:stances.filter(s=>s.position===t).length}));let h=`<div class="case-head"><span class="case-number">${escaped(p.number)}</span><h2>${escaped(p.title)}</h2><p class="muted">${escaped(database.municipalities.find(x=>x.id===city)?.name)}　${p.sessions.length}日分・${spans}発言を収録　／　${p.evidence_status==="auto_unreviewed"?"未校閲のPDF自動抽出":"確認済み審査区間のみ"}</p><span class="pill">${escaped(p.kind)}</span><span class="pill">公式議事録を出典として掲載</span></div><section class="section"><h3>${p.evidence_status==="auto_unreviewed"?"陳情の取扱い・審査状況":"各会派の態度表明"}</h3><p class="muted">委員会で表明された会派の主張です。議員個人の投票記録ではありません。</p>${p.evidence_status==="auto_unreviewed"?"<p class=\"muted\">この会議録では会派別の採択・不採択は確認できません。陳情は常任委員会への付託段階です。</p>":`<div class="summary-counters">${tallies.map(t=>`<div><b class="${resultClass(t.t)}">${t.n}</b><span>${escaped(t.t)}を主張</span></div>`).join("")}</div>`}<div class="table-scroller"><table class="stance-table"><thead><tr><th>会派</th><th>主張</th><th>発言者・原文</th></tr></thead><tbody>${stances.map(s=>`<tr><td>${escaped(s.faction)}</td><td><span class="stance-tag ${resultClass(s.position)}">${escaped(s.position)}</span></td><td><a target="_blank" rel="noopener noreferrer" href="${escaped(s.source_url)}">${escaped(s.speaker||"未確認")}委員 ↗</a><span class="table-date">${escaped(s.date)}</span></td></tr>`).join("")}</tbody></table></div><div class="outcome"><b>${p.evidence_status==="auto_unreviewed"?"この会議録で確認できた取扱い":"委員会の記録上の結果"}：</b> ${escaped(p.committee_result)}</div><p class="muted">※会派別意見は明示的に確認できた発言のみを掲載しています。議決の詳細は公式会議録でご確認ください。</p></section><section class="section"><h3>${p.evidence_status==="auto_unreviewed"?"議事録の発言全文（自動抽出・未校閲）":"審査議事録"}</h3><p class="muted">青：委員・議員／緑：理事者／灰：委員長。発言を原文の順番に掲載しています。</p>`;
 if(p.review_note){h+=`<div class="banner" style="margin:16px 0"><strong>審査記録の注意事項：</strong> ${escaped(p.review_note)}</div>`;}
 if(p.original_pdf_url){h+=`<p class="muted"><a href="${escaped(p.original_pdf_url)}" target="_blank" rel="noopener noreferrer">千代田区議会の陳情原本PDFを開く ↗</a>（PDF本体は当サイトに掲載していません）</p>`;}
-for(const day of p.sessions){h+=`<section class="session"><div class="day-head"><h4>${escaped(day.date)}　${escaped(day.committee)}</h4><a href="${escaped(day.source_url)}" target="_blank" rel="noopener noreferrer">この日の公式会議録 ↗</a></div>`;for(const x of day.speeches){h+=`<article class="speech ${roleClass[x.role]||"unknown"} ${chairSpeechMode(x)==="participant"?"chair-participant":""}"><div class="speaker" data-avatar="${escaped((x.name||"？").trim().slice(0,1))}"><div><strong>${escaped(x.name)}</strong> <small>${escaped(roles[x.role]||"未判定")}${chairSpeechMode(x)==="participant"?" · 質問・意見（自動判定）":""}</small></div><a target="_blank" rel="noopener noreferrer" href="${escaped(x.source_url)}">原文 ↗</a></div><div class="content">${x.paragraphs.map(text=>`<p>${escaped(text)}</p>`).join("")}</div></article>`}h+="</section>"}return h+`</section><div class="sourcefoot">出典：各区議会の公式会議録。対象の審査区間のみ掲載。原文へのリンクから検証できます。更新：${escaped(database.generated_at.slice(0,10))}</div>`}
+for(const day of p.sessions){h+=`<section class="session"><div class="day-head"><h4>${escaped(day.date)}　${escaped(day.committee)}</h4><a href="${escaped(day.source_url)}" target="_blank" rel="noopener noreferrer">この日の公式会議録 ↗</a></div>`;for(const x of day.speeches){const act=classifySpeechAct(x);const participant=(act.mode==="question"||act.mode==="opinion");h+=`<article class="speech ${roleClass[x.role]||"unknown"} ${participant?"chair-participant":""}" data-speech-act="${escaped(act.mode)}"><div class="speaker" data-avatar="${escaped((x.name||"？").trim().slice(0,1))}"><div><strong>${escaped(x.name)}</strong> <small>${escaped(roles[x.role]||"未判定")}${escaped(speechActLabel(x,act))}</small></div><a target="_blank" rel="noopener noreferrer" href="${escaped(x.source_url)}">原文 ↗</a></div><div class="content">${x.paragraphs.map(text=>`<p>${escaped(text)}</p>`).join("")}</div></article>`}h+="</section>"}return h+`</section><div class="sourcefoot">出典：各区議会の公式会議録。対象の審査区間のみ掲載。原文へのリンクから検証できます。更新：${escaped(database.generated_at.slice(0,10))}</div>`}
 function render(){styleButtons();const m=database.municipalities.find(x=>x.id===city);$("scope-banner").textContent=(m.status!=="available"?m.name+"の資料は現在整備中です。架空の議事録は掲載していません。　": "")+database.scope_note;const p=findCase();$("pdf").disabled=!p;$("word").disabled=!p;const slot=$("article-slot");slot.replaceChildren();if(!p){slot.innerHTML='<section class="empty"><h2>資料を準備中です</h2><p>この議会の請願・陳情は、公式会議録との照合を終えてから公開します。</p></section>';return}const art=document.createElement("article");art.className="archive "+style;for(const r of ["member","official","chair"])art.classList.toggle("hide-"+r,!$(r).checked);art.style.setProperty("--size",$("fontsize").value+"px");art.innerHTML=page(p);slot.appendChild(art);const url=new URL(location.href);url.searchParams.set("id",p.id);history.replaceState(null,"",url)}
 function blobSave(b,name){const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 async function exportWord(){
