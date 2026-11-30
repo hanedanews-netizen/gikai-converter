@@ -194,7 +194,7 @@ function classifySpeechAct(x){
  if(x.speech_mode&&Object.prototype.hasOwnProperty.call(override,x.speech_mode))
    return {mode:override[x.speech_mode],confidence:"manual",reason:"editorial_override"};
  const raw=(x.paragraphs||[]).join(" ").normalize("NFKC");
- const t=raw.replace(/[\\s　]+/g,"");
+ const t=raw.replace(/\s+/g,"");
  const first=t.slice(0,200);
  if(!t)return {mode:"uncertain",confidence:"low",reason:"empty"};
  // Specific parliamentary operations; asking for committee members' questions is not
