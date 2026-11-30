@@ -69,7 +69,7 @@
 <div id="search-results" class="search-results" aria-live="polite" hidden></div>
 <div class="row-label">年度別の請願・陳情一覧</div>
 <div class="filter-row"><label>年度 <select id="catalog-year"><option value="">全年度</option></select></label><label>区分 <select id="catalog-kind"><option value="">請願・陳情すべて</option><option value="請願">請願</option><option value="陳情">陳情</option></select></label><label><input type="checkbox" id="catalog-all">一覧も全議会</label></div>
-<div class="catalog-wrap"><table class="catalog-table"><thead><tr><th>議会・年度</th><th>番号</th><th>件名（クリックで閲覧）</th><th>資料の状況</th></tr></thead><tbody id="catalog-body"><tr><td colspan="4">一覧を取得中…</td></tr></tbody></table></div><p class="help" id="catalog-note"></p><p class="help">LINE風では、委員長・副委員長の発言を内容から自動分類します。議事進行は中央、明確な質問・意見は左側、混在・判定保留は中央に表示します。自動分類は誤判定の可能性があります。</p><div class="row-label">好きな表示スタイルを選択</div><div class="style-row" id="styles"><button data-style="cards" aria-pressed="true">色分けカード</button><button data-style="editorial" aria-pressed="false">報道記事風</button><button data-style="chat" aria-pressed="false">対話形式</button><button data-style="line" aria-pressed="false">LINE風</button><button data-style="compact" aria-pressed="false">コンパクト</button></div><div class="row-label">表示調整</div><div class="filter-row"><label><input type="checkbox" id="member" checked>委員・議員</label><label><input type="checkbox" id="official" checked>理事者</label><label><input type="checkbox" id="chair" checked>委員長</label><label>文字サイズ <select id="fontsize"><option value="14">小</option><option value="15" selected>標準</option><option value="17">大</option><option value="19">特大</option></select></label></div><div class="actions"><button id="pdf">PDFとして保存・印刷</button><button id="word">Word（.docx）をダウンロード</button><button class="secondary" id="copy-link">この案件のURLをコピー</button></div><p class="help" id="export-help">PDFは印刷画面で「PDFに保存」を選択してください。Wordはブラウザー内で.docxを生成します（初回はライブラリ読み込みが必要です）。</p></section>
+<div class="catalog-wrap"><table class="catalog-table"><thead><tr><th>議会・年度</th><th>番号</th><th>件名（クリックで閲覧）</th><th>資料の状況</th></tr></thead><tbody id="catalog-body"><tr><td colspan="4">一覧を取得中…</td></tr></tbody></table></div><p class="help" id="catalog-note"></p><p class="help">LINE風では委員長・副委員長の発言と、議事進行を一時的に引き継いだ区間を自動判別します。離席理由は推測しません。議事進行は中央、明確な質問・意見は左側、混在・判定保留は中央に表示します。自動分類は誤判定の可能性があります。</p><div class="row-label">好きな表示スタイルを選択</div><div class="style-row" id="styles"><button data-style="cards" aria-pressed="true">色分けカード</button><button data-style="editorial" aria-pressed="false">報道記事風</button><button data-style="chat" aria-pressed="false">対話形式</button><button data-style="line" aria-pressed="false">LINE風</button><button data-style="compact" aria-pressed="false">コンパクト</button></div><div class="row-label">表示調整</div><div class="filter-row"><label><input type="checkbox" id="member" checked>委員・議員</label><label><input type="checkbox" id="official" checked>理事者</label><label><input type="checkbox" id="chair" checked>委員長</label><label>文字サイズ <select id="fontsize"><option value="14">小</option><option value="15" selected>標準</option><option value="17">大</option><option value="19">特大</option></select></label></div><div class="actions"><button id="pdf">PDFとして保存・印刷</button><button id="word">Word（.docx）をダウンロード</button><button class="secondary" id="copy-link">この案件のURLをコピー</button></div><p class="help" id="export-help">PDFは印刷画面で「PDFに保存」を選択してください。Wordはブラウザー内で.docxを生成します（初回はライブラリ読み込みが必要です）。</p></section>
 <div class="banner" id="scope-banner"></div><div id="article-slot" role="region" aria-live="polite"></div>
 </main>
 <script>
@@ -230,10 +230,64 @@ function speechActLabel(x,classification){
  return m?" · "+m+(classification.confidence==="manual"?"（確認済み指定）":"（自動判定）"):"";
 }
 
+
+/* Presiding responsibility can temporarily transfer without changing elected offices.
+   A source explicitly describing handover takes precedence; otherwise a procedural
+   vice-chair turn is tagged as acting, but no unsupported absence reason is inferred. */
+function presidingRole(name){
+ if(/副委員長|副議長/.test(name||""))return "deputy";
+ if(/委員長|議長/.test(name||""))return "chair";
+ return "unknown";
+}
+function classifyPresidingTurns(speeches){
+ let active="unknown",pendingDeputy=false,priorDeputy=false;
+ return speeches.map(x=>{
+  const text=(x.paragraphs||[]).join(" ").normalize("NFKC").replace(/\s+/g,"");
+  const office=presidingRole(x.name),act=classifySpeechAct(x);
+  const directHandover=/(?:副委員長|副議長).{0,32}(?:進行|議事|代わって|代行|お願い|交代|議長席)/.test(text)
+     &&/(?:委員長|議長|退席|離席|交代|代わり|お願いします|進行)/.test(text);
+  const selfActing=office==="deputy"&&/(?:委員長|議長).{0,24}(?:に代わ|の代わり|の代理|の職務)|(?:代わりに|代行して|引き継いで).{0,24}(?:進行|議事)/.test(text);
+  const explicitReturn=/(?:委員長|議長).{0,25}(?:復席|戻ら|戻り|席に戻|進行を再開|議事を再開)/.test(text)
+     ||/(?:進行|議事).{0,12}(?:委員長|議長).{0,12}(?:戻|交代)/.test(text);
+  const procedural=act.mode==="procedure";
+  let state="none",confidence="low",reason="not_a_presiding_turn";
+  if(office==="chair"&&procedural){
+   state="chair";confidence=active==="deputy"?"medium":"high";
+   reason=active==="deputy"?"chair_procedural_resumption":"chair_presiding";
+   active="chair";pendingDeputy=false;priorDeputy=false;
+  }else if(office==="deputy"&&procedural){
+   state="deputy";confidence=(pendingDeputy||selfActing)?"high":"medium";
+   reason=(pendingDeputy||selfActing)?"explicit_or_compatible_handover":"deputy_procedural_turn";
+   active="deputy";priorDeputy=true;pendingDeputy=false;
+  }else if((office==="deputy"||office==="chair")&&(act.mode==="question"||act.mode==="opinion")){
+   state="member_intervention";confidence=act.confidence;reason="question_or_opinion";
+  }else if(active==="deputy"&&office==="deputy"&&(act.mode==="mixed"||act.mode==="uncertain")){
+   state="deputy_possible";confidence="low";reason="deputy_context_not_proven";
+  }
+  if(directHandover||selfActing){
+   pendingDeputy=office!=="deputy";
+   if(office==="deputy"&&procedural){state="deputy";confidence="high";reason="self_declared_handover";active="deputy";pendingDeputy=false;}
+   else if(office==="chair"){reason="chair_announces_handover";}
+  }
+  if(explicitReturn&&office!=="deputy"){
+   pendingDeputy=false;
+   if(office==="chair"&&procedural){state="chair";confidence="high";reason="explicit_chair_return";}
+  }
+  return {act,presiding:{state,confidence,reason,active_context:active,explicit_handover:directHandover||selfActing}};
+ });
+}
+function presidingLabel(x,turn){
+ const state=turn.presiding.state;
+ if(state==="deputy")return " · 進行代行"+(turn.presiding.confidence==="high"?"（引継ぎ確認）":"（発言内容から判定）");
+ if(state==="chair"&&turn.presiding.reason==="explicit_chair_return")return " · 進行復帰";
+ if(state==="chair"&&turn.presiding.reason==="chair_procedural_resumption")return " · 進行に復帰（推定）";
+ if(state==="deputy_possible")return " · 進行担当は要確認";
+ return "";
+}
 function page(p){const spans=p.sessions.reduce((n,s)=>n+s.speeches.length,0);const stances=p.stances;const tallies=["採択","不採択","継続審査"].map(t=>({t,n:stances.filter(s=>s.position===t).length}));let h=`<div class="case-head"><span class="case-number">${escaped(p.number)}</span><h2>${escaped(p.title)}</h2><p class="muted">${escaped(database.municipalities.find(x=>x.id===city)?.name)}　${p.sessions.length}日分・${spans}発言を収録　／　${p.evidence_status==="auto_unreviewed"?"未校閲のPDF自動抽出":"確認済み審査区間のみ"}</p><span class="pill">${escaped(p.kind)}</span><span class="pill">公式議事録を出典として掲載</span></div><section class="section"><h3>${p.evidence_status==="auto_unreviewed"?"陳情の取扱い・審査状況":"各会派の態度表明"}</h3><p class="muted">委員会で表明された会派の主張です。議員個人の投票記録ではありません。</p>${p.evidence_status==="auto_unreviewed"?"<p class=\"muted\">この会議録では会派別の採択・不採択は確認できません。陳情は常任委員会への付託段階です。</p>":`<div class="summary-counters">${tallies.map(t=>`<div><b class="${resultClass(t.t)}">${t.n}</b><span>${escaped(t.t)}を主張</span></div>`).join("")}</div>`}<div class="table-scroller"><table class="stance-table"><thead><tr><th>会派</th><th>主張</th><th>発言者・原文</th></tr></thead><tbody>${stances.map(s=>`<tr><td>${escaped(s.faction)}</td><td><span class="stance-tag ${resultClass(s.position)}">${escaped(s.position)}</span></td><td><a target="_blank" rel="noopener noreferrer" href="${escaped(s.source_url)}">${escaped(s.speaker||"未確認")}委員 ↗</a><span class="table-date">${escaped(s.date)}</span></td></tr>`).join("")}</tbody></table></div><div class="outcome"><b>${p.evidence_status==="auto_unreviewed"?"この会議録で確認できた取扱い":"委員会の記録上の結果"}：</b> ${escaped(p.committee_result)}</div><p class="muted">※会派別意見は明示的に確認できた発言のみを掲載しています。議決の詳細は公式会議録でご確認ください。</p></section><section class="section"><h3>${p.evidence_status==="auto_unreviewed"?"議事録の発言全文（自動抽出・未校閲）":"審査議事録"}</h3><p class="muted">青：委員・議員／緑：理事者／灰：委員長。発言を原文の順番に掲載しています。</p>`;
 if(p.review_note){h+=`<div class="banner" style="margin:16px 0"><strong>審査記録の注意事項：</strong> ${escaped(p.review_note)}</div>`;}
 if(p.original_pdf_url){h+=`<p class="muted"><a href="${escaped(p.original_pdf_url)}" target="_blank" rel="noopener noreferrer">千代田区議会の陳情原本PDFを開く ↗</a>（PDF本体は当サイトに掲載していません）</p>`;}
-for(const day of p.sessions){h+=`<section class="session"><div class="day-head"><h4>${escaped(day.date)}　${escaped(day.committee)}</h4><a href="${escaped(day.source_url)}" target="_blank" rel="noopener noreferrer">この日の公式会議録 ↗</a></div>`;for(const x of day.speeches){const act=classifySpeechAct(x);const participant=(act.mode==="question"||act.mode==="opinion");h+=`<article class="speech ${roleClass[x.role]||"unknown"} ${participant?"chair-participant":""}" data-speech-act="${escaped(act.mode)}"><div class="speaker" data-avatar="${escaped((x.name||"？").trim().slice(0,1))}"><div><strong>${escaped(x.name)}</strong> <small>${escaped(roles[x.role]||"未判定")}${escaped(speechActLabel(x,act))}</small></div><a target="_blank" rel="noopener noreferrer" href="${escaped(x.source_url)}">原文 ↗</a></div><div class="content">${x.paragraphs.map(text=>`<p>${escaped(text)}</p>`).join("")}</div></article>`}h+="</section>"}return h+`</section><div class="sourcefoot">出典：各区議会の公式会議録。対象の審査区間のみ掲載。原文へのリンクから検証できます。更新：${escaped(database.generated_at.slice(0,10))}</div>`}
+for(const day of p.sessions){const turns=classifyPresidingTurns(day.speeches);h+=`<section class="session"><div class="day-head"><h4>${escaped(day.date)}　${escaped(day.committee)}</h4><a href="${escaped(day.source_url)}" target="_blank" rel="noopener noreferrer">この日の公式会議録 ↗</a></div>`;for(const [ix,x] of day.speeches.entries()){const turn=turns[ix];const act=turn.act;const participant=(act.mode==="question"||act.mode==="opinion");h+=`<article class="speech ${roleClass[x.role]||"unknown"} ${participant?"chair-participant":""}" data-speech-act="${escaped(act.mode)}" data-presiding="${escaped(turn.presiding.state)}"><div class="speaker" data-avatar="${escaped((x.name||"？").trim().slice(0,1))}"><div><strong>${escaped(x.name)}</strong> <small>${escaped(roles[x.role]||"未判定")}${escaped(speechActLabel(x,act))}${escaped(presidingLabel(x,turn))}</small></div><a target="_blank" rel="noopener noreferrer" href="${escaped(x.source_url)}">原文 ↗</a></div><div class="content">${x.paragraphs.map(text=>`<p>${escaped(text)}</p>`).join("")}</div></article>`}h+="</section>"}return h+`</section><div class="sourcefoot">出典：各区議会の公式会議録。対象の審査区間のみ掲載。原文へのリンクから検証できます。更新：${escaped(database.generated_at.slice(0,10))}</div>`}
 function render(){styleButtons();const m=database.municipalities.find(x=>x.id===city);$("scope-banner").textContent=(m.status!=="available"?m.name+"の資料は現在整備中です。架空の議事録は掲載していません。　": "")+database.scope_note;const p=findCase();$("pdf").disabled=!p;$("word").disabled=!p;const slot=$("article-slot");slot.replaceChildren();if(!p){slot.innerHTML='<section class="empty"><h2>資料を準備中です</h2><p>この議会の請願・陳情は、公式会議録との照合を終えてから公開します。</p></section>';return}const art=document.createElement("article");art.className="archive "+style;for(const r of ["member","official","chair"])art.classList.toggle("hide-"+r,!$(r).checked);art.style.setProperty("--size",$("fontsize").value+"px");art.innerHTML=page(p);slot.appendChild(art);const url=new URL(location.href);url.searchParams.set("id",p.id);history.replaceState(null,"",url)}
 function blobSave(b,name){const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 async function exportWord(){
