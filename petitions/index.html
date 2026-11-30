@@ -7,27 +7,131 @@
 <title>議会請願・陳情アーカイブ | 羽田ゆきまさ報道局</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#223447;background:#f5f7fa;font-size:15px}*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button{cursor:pointer}a{color:#176190}header.site{background:#152e48;color:#fff;padding:20px clamp(14px,5vw,60px)}header.site .inner{max-width:1200px;margin:auto}header.site h1{margin:5px 0;font-size:clamp(21px,3.3vw,30px)}header.site p{margin:4px 0;color:#d5e1ed;font-size:13px}.eyebrow{color:#8fc8e8;font-size:11px;font-weight:700;letter-spacing:.12em}.wrapper{max-width:1200px;padding:22px 17px 70px;margin:auto}.toolbar{background:#fff;border:1px solid #dce5ec;border-radius:13px;padding:16px 19px;margin:0 0 19px;box-shadow:0 4px 22px #25475b0a}.toolbar h2{font-size:16px;margin:0 0 12px}.city-row,.style-row,.filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.city-row button,.style-row button{padding:8px 13px;background:#fff;border-radius:8px;border:1px solid #bbcbd8;color:#28506d;font-weight:700}.city-row button[aria-pressed=true],.style-row button[aria-pressed=true]{color:#fff;background:#22618d;border-color:#22618d}.city-row button:disabled{opacity:.5;cursor:not-allowed}.city-row button small{display:block;font-size:10px;color:inherit;font-weight:400}.row-label{font-size:12px;font-weight:800;color:#596c7d;margin:17px 0 8px}.filter-row{gap:12px}.filter-row input[type=search]{min-width:260px;max-width:100%;padding:10px;border:1px solid #c6d4e0;border-radius:8px;flex:1}.filter-row select{max-width:100%;border:1px solid #c6d4e0;border-radius:8px;padding:9px;background:white}.filter-row label{font-size:13px;white-space:nowrap}.filter-row label input[type=checkbox]{margin-right:4px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.actions button{border:0;color:#fff;background:#245f8a;padding:10px 15px;border-radius:8px;font-weight:700}.actions button.secondary{border:1px solid #b4c7d7;background:#fff;color:#2b5d80}.actions button:disabled{opacity:.4;cursor:not-allowed}.help{font-size:12px;line-height:1.7;color:#627688;margin:13px 0 0}.banner{border-left:4px solid #6889a3;background:#eaf1f6;padding:12px 14px;border-radius:4px;font-size:13px;line-height:1.7;margin-bottom:20px}.archive{--accent:#2a648d;--member:#2b72a5;--official:#21805a;--chair:#667789;--size:15px;background:white;border:1px solid #dce6ed;border-radius:14px;box-shadow:0 6px 28px #1b3d5611;padding:clamp(16px,4vw,47px);font-size:var(--size);line-height:1.85}.archive h2{font-size:24px;margin:0 0 12px}.archive h3{font-size:18px}.case-head{border-bottom:3px solid var(--accent);padding-bottom:19px}.case-head h2{font-size:clamp(21px,3vw,31px);line-height:1.45;margin:10px 0}.case-number{display:inline-block;background:#e6f0f7;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:800;color:#245f86}.muted{color:#6b7d8c;font-size:12px;line-height:1.75}.pill{font-size:11px;color:#466782;border:1px solid #cddfe9;border-radius:5px;padding:3px 9px;display:inline-block;margin:5px 5px 0 0}.section{margin-top:31px}.section h3{font-size:21px;margin:0 0 4px}.summary-counters{display:flex;gap:8px;margin:14px 0}.summary-counters div{flex:1;background:#f1f5f8;border-radius:9px;padding:12px;text-align:center}.summary-counters b{display:block;font-size:25px}.summary-counters span{display:block;font-size:11px;color:#52687b}.yes{color:#166f44}.no{color:#a13b45}.hold{color:#93651d}.table-scroller{overflow:auto}.stance-table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.55}.stance-table th{background:#e9f2f9;border-bottom:2px solid #a9c4d9;text-align:left;color:#23445d;padding:11px}.stance-table td{border-bottom:1px solid #e0e8ee;padding:11px;vertical-align:middle}.stance-table tr:nth-child(even) td{background:#f6f9fc}.stance-table td:first-child{font-weight:700}.stance-tag{padding:4px 9px;border-radius:6px;white-space:nowrap;font-weight:800;font-size:12px}.stance-tag.yes{background:#e5f4e9}.stance-tag.no{background:#fcebef}.stance-tag.hold{background:#fbf1dc}.table-date{display:block;font-size:10px;color:#6b8295}.outcome{padding:12px;background:#f0f5f8;border-left:4px solid var(--accent);font-size:13px;margin:15px 0}.session{margin-top:25px}.day-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:2px solid #dbe5ed;margin:0 0 14px}.day-head h4{margin:9px 0;font-size:17px}.day-head a{font-size:12px;white-space:nowrap}.speech{border:1px solid #dce5ec;border-left:5px solid var(--chair);border-radius:8px;margin:10px 0;overflow:hidden;break-inside:avoid-page}.speech.member{border-left-color:var(--member)}.speech.official{border-left-color:var(--official)}.speaker{display:flex;gap:10px;align-items:center;background:#f2f5f8;padding:10px 13px}.speech.member .speaker{background:#ecf5fc}.speech.official .speaker{background:#edf7f0}.speaker strong{font-size:14px}.speaker small{font-size:11px;color:#65798d}.speaker a{font-size:11px;margin-left:auto;white-space:nowrap}.content{padding:4px 15px 13px;overflow-wrap:anywhere}.content p{margin:10px 0;line-height:1.9}.sourcefoot{border-top:1px solid #e0e7ed;padding-top:17px;margin-top:34px;font-size:11px;color:#718494}.archive.editorial .speech{border:0;border-bottom:1px solid #dfe6ea;border-radius:0;margin:0}.archive.editorial .speaker{background:#fff!important;padding:16px 0 0}.archive.editorial .member .speaker strong{color:var(--member)}.archive.editorial .official .speaker strong{color:var(--official)}.archive.editorial .content{padding:0 0 17px}.archive.editorial .case-head{border-bottom-width:1px}.archive.chat .session{background:#f4f7fa;border-radius:12px;padding:12px}.archive.chat .speech{max-width:92%;border-radius:12px;background:#fff;box-shadow:0 2px 7px #122a3710}.archive.chat .speech.official{margin-left:auto;background:#f3fcf7}.archive.chat .speech.chair{max-width:100%;margin-left:auto;margin-right:auto;border-style:dashed}.archive.chat .speaker{background:transparent!important}.archive.compact .speech{display:grid;grid-template-columns:155px minmax(0,1fr);border:0;border-radius:0;border-bottom:1px solid #e0e7ed;margin:0}.archive.compact .speaker{display:block;padding:10px}.archive.compact .speaker small{display:block}.archive.compact .speaker a{display:block}.archive.compact .content{padding:0 12px}.archive.compact .content p{margin:10px 0}.hide-member .speech.member,.hide-official .speech.official,.hide-chair .speech.chair{display:none}.empty{background:#fff;padding:24px;border-radius:11px;border:1px solid #dce6ec}.empty h2{margin-top:0}@media(max-width:680px){.wrapper{padding:11px}.toolbar{padding:13px}.archive{padding:16px 12px}.filter-row input[type=search]{min-width:100%}.filter-row select{width:100%}.day-head{display:block}.archive.compact .speech{grid-template-columns:1fr}.archive.compact .speaker{display:flex;gap:6px;align-items:center}.archive.chat .speech{max-width:100%}.stance-table{font-size:11px}.stance-table td,.stance-table th{padding:7px 6px}}@media print{body{background:#fff}.site,.toolbar,.banner,.no-print{display:none!important}.wrapper{max-width:100%;margin:0;padding:0}.archive{border:0;box-shadow:none;padding:0;font-size:11pt}.speech{break-inside:avoid-page}.section{margin-top:22px}.case-head{padding-bottom:10px}.day-head{break-after:avoid}.stance-table{font-size:10pt}.sourcefoot{page-break-before:auto}@page{size:A4;margin:17mm 14mm}}
+.search-results{margin-top:13px;padding:13px;background:#f6f9fc;border:1px solid #d9e4ed;border-radius:10px;max-height:390px;overflow-y:auto}.search-results h3{font-size:14px;margin:0 0 10px}.match-card{display:block;width:100%;text-align:left;background:white;border:1px solid #d9e5ee;padding:10px 12px;margin:7px 0;border-radius:8px;color:#24435f}.match-card:hover,.match-card:focus{border-color:#3786bf;background:#edf6ff}.match-card strong{display:block;font-size:13px}.match-card small{color:#5d7489;display:block;margin:3px 0}.match-card .snippet{font-size:12px;line-height:1.65;color:#344e63;overflow-wrap:anywhere}.search-results .empty-search{font-size:13px;color:#516c82}.catalog-wrap{overflow-x:auto;max-height:460px;overflow-y:auto;margin-top:10px}.catalog-table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.55}.catalog-table th{position:sticky;top:0;background:#eaf2f9;color:#294966;text-align:left;padding:10px;border-bottom:2px solid #b8cddd}.catalog-table td{padding:9px 10px;border-bottom:1px solid #e0e8ed}.catalog-table tr:nth-child(even) td{background:#f7fafd}.catalog-table button{background:none;color:#165b88;text-align:left;text-decoration:underline;cursor:pointer;border:0;padding:2px;font-weight:600}.catalog-table .notice{color:#637789;font-size:11px}.catalog-table a{font-size:12px}.catalog-table .empty{padding:12px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/docx@9.16.2/dist/index.iife.js" defer></script>
 </head>
 <body>
 <header class="site"><div class="inner"><div class="eyebrow">PUBLIC ASSEMBLY PETITION ARCHIVE</div><h1>議会請願・陳情アーカイブ</h1><p>請願・陳情の審査議事録と会派の態度表明を、読みやすく・検証しやすく。</p></div></header>
 <main class="wrapper">
-<section class="toolbar no-print" aria-label="閲覧設定"><h2>閲覧する議会を選択</h2><div class="city-row" id="cities"></div><div class="row-label">案件を検索・選択</div><div class="filter-row"><input type="search" id="search" placeholder="番号、件名、発言内容を検索" aria-label="案件の検索"/><select id="case-select" aria-label="請願・陳情を選択"></select></div><div class="row-label">好きな表示スタイルを選択</div><div class="style-row" id="styles"><button data-style="cards" aria-pressed="true">色分けカード</button><button data-style="editorial" aria-pressed="false">報道記事風</button><button data-style="chat" aria-pressed="false">対話形式</button><button data-style="compact" aria-pressed="false">コンパクト</button></div><div class="row-label">表示調整</div><div class="filter-row"><label><input type="checkbox" id="member" checked>委員・議員</label><label><input type="checkbox" id="official" checked>理事者</label><label><input type="checkbox" id="chair" checked>委員長</label><label>文字サイズ <select id="fontsize"><option value="14">小</option><option value="15" selected>標準</option><option value="17">大</option><option value="19">特大</option></select></label></div><div class="actions"><button id="pdf">PDFとして保存・印刷</button><button id="word">Word（.docx）をダウンロード</button><button class="secondary" id="copy-link">この案件のURLをコピー</button></div><p class="help" id="export-help">PDFは印刷画面で「PDFに保存」を選択してください。Wordはブラウザー内で.docxを生成します（初回はライブラリ読み込みが必要です）。</p></section>
+<section class="toolbar no-print" aria-label="閲覧設定"><h2>閲覧する議会を選択</h2><div class="city-row" id="cities"></div><div class="row-label">案件を検索・選択</div><div class="filter-row"><input type="search" id="search" placeholder="議員名・理事者名・発言全文・件名で検索（例：こども食堂）" aria-label="案件の検索"/><select id="case-select" aria-label="請願・陳情を選択"></select><label><input type="checkbox" id="all-councils" checked>全議会を横断検索</label></div>
+<div id="search-results" class="search-results" aria-live="polite" hidden></div>
+<div class="row-label">年度別の請願・陳情一覧</div>
+<div class="filter-row"><label>年度 <select id="catalog-year"><option value="">全年度</option></select></label><label>区分 <select id="catalog-kind"><option value="">請願・陳情すべて</option><option value="請願">請願</option><option value="陳情">陳情</option></select></label><label><input type="checkbox" id="catalog-all">一覧も全議会</label></div>
+<div class="catalog-wrap"><table class="catalog-table"><thead><tr><th>議会・年度</th><th>番号</th><th>件名（クリックで閲覧）</th><th>資料の状況</th></tr></thead><tbody id="catalog-body"><tr><td colspan="4">一覧を取得中…</td></tr></tbody></table></div><p class="help" id="catalog-note"></p><div class="row-label">好きな表示スタイルを選択</div><div class="style-row" id="styles"><button data-style="cards" aria-pressed="true">色分けカード</button><button data-style="editorial" aria-pressed="false">報道記事風</button><button data-style="chat" aria-pressed="false">対話形式</button><button data-style="compact" aria-pressed="false">コンパクト</button></div><div class="row-label">表示調整</div><div class="filter-row"><label><input type="checkbox" id="member" checked>委員・議員</label><label><input type="checkbox" id="official" checked>理事者</label><label><input type="checkbox" id="chair" checked>委員長</label><label>文字サイズ <select id="fontsize"><option value="14">小</option><option value="15" selected>標準</option><option value="17">大</option><option value="19">特大</option></select></label></div><div class="actions"><button id="pdf">PDFとして保存・印刷</button><button id="word">Word（.docx）をダウンロード</button><button class="secondary" id="copy-link">この案件のURLをコピー</button></div><p class="help" id="export-help">PDFは印刷画面で「PDFに保存」を選択してください。Wordはブラウザー内で.docxを生成します（初回はライブラリ読み込みが必要です）。</p></section>
 <div class="banner" id="scope-banner"></div><div id="article-slot" role="region" aria-live="polite"></div>
 </main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);const escaped=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-let database=null,city="ota",chosen=null,style="cards",query="";
+let database=null,catalog=null,city="ota",chosen=null,style="cards",query="";
 const roles={member:"委員・議員",official:"理事者",chair:"委員長",unknown:"未判定"};
 const roleClass={member:"member",official:"official",chair:"chair",unknown:"unknown"};
 try{style=localStorage.getItem("petition-view-style")||"cards"}catch{}
 if(!["cards","editorial","chat","compact"].includes(style))style="cards";
 function findCase(){return database?.petitions.find(p=>p.id===chosen&&p.municipality===city)}
-function makeCities(){const node=$("cities");node.replaceChildren();for(const loc of database.municipalities){const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(loc.id===city));b.textContent=loc.name;const small=document.createElement("small");small.textContent=loc.status==="available"?"公開資料あり":"資料整備中";b.appendChild(small);b.onclick=()=>{city=loc.id;chosen=null;updateCases();makeCities();render()};node.appendChild(b)}}
-function searchText(p){return [p.number,p.title,...p.sessions.flatMap(s=>s.speeches.flatMap(x=>x.paragraphs))].join(" ").toLowerCase()}
-function updateCases(){const matches=database.petitions.filter(p=>p.municipality===city&&(!query||searchText(p).includes(query.toLowerCase())));const select=$("case-select");select.replaceChildren();if(!matches.length){const op=new Option("該当する案件はありません","");select.add(op);chosen=null;return}if(!matches.find(x=>x.id===chosen)){const params=new URLSearchParams(location.search);const proposed=params.get("id");chosen=matches.some(x=>x.id===proposed)?proposed:matches[0].id}for(const p of matches)select.add(new Option(p.number+"　"+p.title,p.id));select.value=chosen}
+function makeCities(){const node=$("cities");node.replaceChildren();for(const loc of database.municipalities){const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(loc.id===city));b.textContent=loc.name;const small=document.createElement("small");small.textContent=loc.status==="available"?"公開資料あり":"資料整備中";b.appendChild(small);b.onclick=()=>{city=loc.id;chosen=null;updateCases();makeCities();render();renderCatalog();renderSearchResults()};node.appendChild(b)}}
+// Search includes all officially verified transcript paragraphs, every speaker
+// (members, chairs and government officials), committee name, dates, factions and outcomes.
+function normalizeSearch(s){return String(s??"").normalize("NFKC").toLowerCase()
+ .replace(/子ども|子供|こども/g,"こども").replace(/[　\s、。，．・「」『』（）()]/g,"");}
+function searchTerms(raw){return raw.trim().split(/\s+/).map(normalizeSearch).filter(Boolean);}
+function searchEntries(p){
+ const records=[{text:[p.number,p.title,p.kind,p.committee_result].join(" "),name:"番号・件名",date:"",url:"",role:"metadata"}];
+ for(const day of p.sessions){
+  records.push({text:day.date+" "+day.committee,name:"審査日・委員会",date:day.date,url:day.source_url,role:"metadata"});
+  for(const sp of day.speeches){
+   const type={member:"議員・委員",official:"理事者",chair:"委員長",unknown:"発言者"}[sp.role]||"発言者";
+   records.push({text:sp.name+" "+type,name:type+"："+sp.name,date:day.date,url:sp.source_url,role:sp.role});
+   for(const paragraph of sp.paragraphs){
+    records.push({text:sp.name+" "+type+" "+paragraph,name:type+"："+sp.name,date:day.date,url:sp.source_url,role:sp.role});
+   }
+  }
+ }
+ for(const st of p.stances)records.push({text:st.faction+" "+st.position+" "+(st.speaker||""),name:"会派："+st.faction,date:st.date,url:st.source_url,role:"faction"});
+ return records;
+}
+function findSearchHits(){
+ const terms=searchTerms(query);if(!terms.length)return [];
+ const pool=database.petitions.filter(p=>$("all-councils").checked||p.municipality===city);
+ const results=[];
+ for(const p of pool){
+  const entries=searchEntries(p);
+  // AND across the complete record; each returned hit still points to an actual speech.
+  const whole=normalizeSearch(entries.map(x=>x.text).join(" "));
+  if(!terms.every(t=>whole.includes(t)))continue;
+  const matching=entries.filter(e=>terms.some(t=>normalizeSearch(e.text).includes(t)));
+  for(const entry of matching.slice(0,18))results.push({p,entry});
+ }
+ return results;
+}
+function previewSnippet(entry,raw){
+ const v=String(entry.text).replace(/\s+/g," ");
+ const word=raw.trim().split(/\s+/)[0]||"";
+ let position=v.toLowerCase().indexOf(word.toLowerCase());
+ if(position<0){for(const a of [word.replace(/こども|子供/g,"子ども"),word.replace(/こども|子ども/g,"子供"),word.replace(/子ども|子供/g,"こども")]){position=v.toLowerCase().indexOf(a.toLowerCase());if(position>=0)break;}}
+ if(position<0)position=0;
+ const start=Math.max(0,position-42),end=Math.min(v.length,position+135);
+ return (start?"…":"")+v.slice(start,end)+(end<v.length?"…":"");
+}
+function renderSearchResults(){
+ const area=$("search-results");area.replaceChildren();
+ if(!query.trim()){area.hidden=true;return;}area.hidden=false;
+ const hits=findSearchHits();const h=document.createElement("h3");
+ h.textContent="議事録全文検索："+hits.length+"箇所／"+new Set(hits.map(x=>x.p.id)).size+"案件";
+ area.appendChild(h);
+ if(!hits.length){const p=document.createElement("p");p.className="empty-search";p.textContent="確認済みの収録議事録には一致がありません。未収録の年度・議会まで調べた結果ではありません。";area.appendChild(p);return;}
+ for(const {p,entry} of hits.slice(0,100)){
+  const b=document.createElement("button");b.type="button";b.className="match-card";
+  const loc=database.municipalities.find(x=>x.id===p.municipality);
+  const title=document.createElement("strong");title.textContent=(loc?.name||p.municipality)+"｜"+p.number+" "+p.title;b.appendChild(title);
+  const meta=document.createElement("small");meta.textContent=(entry.date?entry.date+"｜":"")+entry.name;b.appendChild(meta);
+  const span=document.createElement("span");span.className="snippet";span.textContent=previewSnippet(entry,query);b.appendChild(span);
+  b.onclick=()=>{city=p.municipality;chosen=p.id;makeCities();updateCases();render();$("article-slot").scrollIntoView({behavior:"smooth",block:"start"});};
+  area.appendChild(b);
+ }
+ if(hits.length>100){const note=document.createElement("p");note.className="help";note.textContent="表示は先頭100箇所です。検索語を追加すると絞り込めます。";area.appendChild(note);}
+}
+function updateCases(){
+ const matches=database.petitions.filter(p=>p.municipality===city);
+ const select=$("case-select");select.replaceChildren();
+ if(!matches.length){select.add(new Option("確認済みの審査記録はありません",""));chosen=null;return;}
+ if(!matches.some(x=>x.id===chosen)){
+  const proposed=new URLSearchParams(location.search).get("id");
+  chosen=matches.some(x=>x.id===proposed)?proposed:matches[0].id;
+ }
+ for(const p of matches)select.add(new Option(p.number+"　"+p.title,p.id));
+ select.value=chosen;
+}
+function updateCatalogYears(){
+ const sel=$("catalog-year"),previous=sel.value;
+ sel.replaceChildren(new Option("全年度",""));
+ const years=[...new Set(catalog.records.map(x=>x.year))].sort((a,b)=>b-a);
+ for(const year of years)sel.add(new Option(year+"年度",String(year)));
+ if(years.some(y=>String(y)===previous))sel.value=previous;
+}
+function renderCatalog(){
+ if(!catalog)return;
+ const tbody=$("catalog-body");tbody.replaceChildren();
+ const filterYear=$("catalog-year").value,filterKind=$("catalog-kind").value;
+ const records=catalog.records.filter(x=>($("catalog-all").checked||x.municipality===city)
+   &&(!filterYear||String(x.year)===filterYear)
+   &&(!filterKind||x.kind===filterKind)
+   &&(!query.trim()||searchTerms(query).every(t=>normalizeSearch(x.number+" "+x.title).includes(t))));
+ for(const x of records){
+  const tr=document.createElement("tr");
+  const loc=database.municipalities.find(c=>c.id===x.municipality)?.name||x.municipality;
+  for(const value of [loc+"・"+x.year,x.number]){const td=document.createElement("td");td.textContent=value;tr.appendChild(td);}
+  const title=document.createElement("td");
+  const direct=database.petitions.some(p=>p.id===x.id);
+  if(direct){const b=document.createElement("button");b.textContent=x.title;b.onclick=()=>{city=x.municipality;chosen=x.id;makeCities();updateCases();render();$("article-slot").scrollIntoView({behavior:"smooth"});};title.appendChild(b);}
+  else{const a=document.createElement("a");a.textContent=x.title;a.target="_blank";a.rel="noopener noreferrer";a.href=x.source_url;title.appendChild(a);}
+  tr.appendChild(title);
+  const status=document.createElement("td");status.className="notice";status.textContent=direct?"審査全文・会派意見あり":x.status==="registry_only"?"番号・件名のみ":"参考記事のみ（審査全文未確認）";tr.appendChild(status);tbody.appendChild(tr);
+ }
+ if(!records.length){const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=4;td.textContent="条件に一致する掲載案件はありません。未収録の議会・年度は調査対象外です。";tr.appendChild(td);tbody.appendChild(tr);}
+ $("catalog-note").textContent="表示："+records.length+"件／全登録："+catalog.records.length+"件。"+catalog.scope_note;
+}
 function styleButtons(){for(const b of $("styles").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.style===style))}
 function resultClass(x){return x==="採択"?"yes":x==="不採択"?"no":"hold"}
 function page(p){const spans=p.sessions.reduce((n,s)=>n+s.speeches.length,0);const stances=p.stances;const tallies=["採択","不採択","継続審査"].map(t=>({t,n:stances.filter(s=>s.position===t).length}));let h=`<div class="case-head"><span class="case-number">${escaped(p.number)}</span><h2>${escaped(p.title)}</h2><p class="muted">${escaped(database.municipalities.find(x=>x.id===city)?.name)}　${p.sessions.length}日分・${spans}発言を収録　／　確認済み審査区間のみ</p><span class="pill">${escaped(p.kind)}</span><span class="pill">公式議事録を出典として掲載</span></div><section class="section"><h3>各会派の態度表明</h3><p class="muted">委員会で表明された会派の主張です。議員個人の投票記録ではありません。</p><div class="summary-counters">${tallies.map(t=>`<div><b class="${resultClass(t.t)}">${t.n}</b><span>${escaped(t.t)}を主張</span></div>`).join("")}</div><div class="table-scroller"><table class="stance-table"><thead><tr><th>会派</th><th>主張</th><th>発言者・原文</th></tr></thead><tbody>${stances.map(s=>`<tr><td>${escaped(s.faction)}</td><td><span class="stance-tag ${resultClass(s.position)}">${escaped(s.position)}</span></td><td><a target="_blank" rel="noopener noreferrer" href="${escaped(s.source_url)}">${escaped(s.speaker||"未確認")}委員 ↗</a><span class="table-date">${escaped(s.date)}</span></td></tr>`).join("")}</tbody></table></div><div class="outcome"><b>委員会の記録上の結果：</b> ${escaped(p.committee_result)}</div><p class="muted">※会派別意見は明示的に確認できた発言のみを掲載しています。議決の詳細は公式会議録でご確認ください。</p></section><section class="section"><h3>審査議事録</h3><p class="muted">青：委員・議員／緑：理事者／灰：委員長。発言を原文の順番に掲載しています。</p>`;
@@ -71,7 +175,9 @@ async function exportWord(){
  }catch(err){$("export-help").textContent="Word生成に失敗しました："+err.message;}
  finally{$("word").disabled=false;}
 }
-async function load(){try{const response=await fetch("./data.json",{cache:"no-store"});if(!response.ok)throw Error("データ取得に失敗しました（"+response.status+"）");database=await response.json();if(database.schema_version!==1)throw Error("非対応のデータ形式");makeCities();updateCases();render()}catch(err){$("article-slot").innerHTML='<section class="empty"><h2>読み込みエラー</h2><p>'+escaped(err.message)+'</p></section>';$("scope-banner").textContent="データ取得に失敗しました"}}
-$("search").addEventListener("input",e=>{query=e.target.value.trim();updateCases();render()});$("case-select").addEventListener("change",e=>{chosen=e.target.value;render()});$("styles").addEventListener("click",e=>{const btn=e.target.closest("button[data-style]");if(!btn)return;style=btn.dataset.style;try{localStorage.setItem("petition-view-style",style)}catch{}render()});for(const id of ["member","official","chair","fontsize"])$(id).addEventListener("change",render);$("pdf").onclick=()=>{if(findCase())window.print()};$("word").onclick=exportWord;$("copy-link").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$("export-help").textContent="URLをコピーしました。"}catch{$("export-help").textContent="ブラウザーのアドレス欄からURLをコピーしてください。"}};load();
+async function load(){try{const response=await fetch("./data.json",{cache:"no-store"});if(!response.ok)throw Error("データ取得に失敗しました（"+response.status+"）");database=await response.json();if(database.schema_version!==1)throw Error("非対応のデータ形式");const cat=await fetch("./catalog.json",{cache:"no-store"});if(!cat.ok)throw Error("年度別一覧を取得できません");catalog=await cat.json();updateCatalogYears();makeCities();updateCases();render();renderCatalog();renderSearchResults()}catch(err){$("article-slot").innerHTML='<section class="empty"><h2>読み込みエラー</h2><p>'+escaped(err.message)+'</p></section>';$("scope-banner").textContent="データ取得に失敗しました"}}
+$("search").addEventListener("input",e=>{query=e.target.value.trim();renderSearchResults();renderCatalog()});$("case-select").addEventListener("change",e=>{chosen=e.target.value;render()});
+$("all-councils").addEventListener("change",renderSearchResults);
+["catalog-year","catalog-kind","catalog-all"].forEach(id=>$(id).addEventListener("change",renderCatalog));$("styles").addEventListener("click",e=>{const btn=e.target.closest("button[data-style]");if(!btn)return;style=btn.dataset.style;try{localStorage.setItem("petition-view-style",style)}catch{}render()});for(const id of ["member","official","chair","fontsize"])$(id).addEventListener("change",render);$("pdf").onclick=()=>{if(findCase())window.print()};$("word").onclick=exportWord;$("copy-link").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$("export-help").textContent="URLをコピーしました。"}catch{$("export-help").textContent="ブラウザーのアドレス欄からURLをコピーしてください。"}};load();
 </script>
 </body></html>
